@@ -1,0 +1,15 @@
+server:
+  port: 8060
+
+spring:
+  application:
+    name: gateway-service # Имя, по которому шлюз запросит свои настройки
+  cloud:
+    config:
+      uri: http://localhost:8888 # Ссылка на наш Config Server из Шага 1
+      fail-fast: true # Если Config Server недоступен, шлюз сразу выдаст ошибку и не запустится
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
